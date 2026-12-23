@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seracurve: see your levels between blood tests</title>
+<meta name="description" content="A personal Mac, iPhone and Apple Watch app that logs TRT doses, labs and vials, and models testosterone and estradiol between blood tests.">
+<meta property="og:title" content="Seracurve">
+<meta property="og:description" content="Logs TRT doses, labs and vials, and models your levels between blood tests. A personal project; would you use it?">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#111315;--panel:#1b1e21;--line:#2d3236;--text:#eceff1;--soft:#a9b2b8;--green:#34c77b;--amber:#f5a742}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.02em;margin:.5em 0 .4em;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:1.08rem;margin:0 0 .25em}
+p,ul,ol{max-width:42em;margin:0 0 1em}
+ul,ol{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--green)}
+.lead{font-size:1.18rem;color:var(--soft)}
+header.wrap{padding-top:36px;padding-bottom:52px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600}
+.brand img{width:44px;height:44px;border-radius:10px}
+.note{border-left:3px solid var(--amber);padding:2px 0 2px 16px;margin:1.6em 0;color:var(--soft);max-width:44em}
+.note strong{color:var(--text)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+figure{margin:1.6em 0 0}
+figure a{display:block;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:.92rem;margin-top:.7em;max-width:46em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.split figure{margin-top:0}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:1.6em}
+.phones figure{margin:0}.phones img{border-radius:22px}
+.watches{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:24px;margin-top:1.6em}
+.watches figure{margin:0}.watches img{border-radius:34px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px;margin-top:1.4em}
+.facts p{margin:0;color:var(--soft)}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+.ask ol{margin-bottom:0}
+footer.wrap{padding-top:8px;padding-bottom:56px;color:var(--soft);font-size:.92rem}
+.hero .narrow{display:none}
+@media(max-width:760px){.hero .wide{display:none}.hero .narrow{display:block}.hero .narrow img{border-radius:28px}.split,.facts{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,1fr)}section{padding:40px 0}.watches{gap:14px}.watches img{border-radius:22px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><img src="images/icon.png" alt="">Seracurve</div>
+  <h1>See your testosterone and estradiol between blood tests</h1>
+  <p class="lead">A Mac, iPhone and Apple Watch app for people on injectable TRT. You log doses and labs. It models your levels in between, and adjusts the model to fit your own results.</p>
+  <p>I built it for myself, and it runs on my own devices. It isn't available to download. I'm posting this to find out whether anyone else would want it.</p>
+  <div class="note"><strong>This is modeling, not medical advice.</strong> Every level on this page is an estimate. Only a blood test measures your levels, and dose changes belong with your prescriber. The person in these screenshots is made up.</div>
+  <figure class="hero"><a href="images/mac-dashboard.png" class="wide"><img src="images/mac-dashboard.png" width="1800" height="1264" alt="Mac dashboard with current estimated testosterone, free testosterone and estradiol, the next dose, vials left, and four-week curves for testosterone and estradiol"></a>
+  <a href="images/ios-dashboard.png" class="narrow"><img src="images/ios-dashboard.png" width="720" height="1565" alt="iPhone dashboard with current estimated testosterone and the curve for this dose cycle"></a>
+  <figcaption>The dashboard. The solid line covers logged doses, the dots are the projection, and the shaded band is the likely range. Click or tap a screenshot to enlarge it.</figcaption></figure>
+</header>
+<main class="wrap">
+
+<section id="predictions">
+  <h2>How the predictions work</h2>
+  <p>Each injection releases testosterone, peaks, then clears. The app models that rise and fall for your ester and route, then adds up every dose you've logged. That sum is your curve.</p>
+  <p>People absorb and clear testosterone differently, so the app compares each lab result with what it predicted for that exact time. The difference becomes your personal calibration. Estradiol is predicted from the testosterone curve, using a conversion rate learned from your labs.</p>
+  <h3>What it can't tell you</h3>
+  <ul>
+    <li>With no labs entered, it uses population averages, which can be well off for any one person.</li>
+    <li>If you take HCG, the curve includes its extra testosterone only after your first lab drawn while on it. That lab adjusts the whole curve. Individual HCG doses don't add their own rise and fall, so a change in HCG dose won't show until your next lab.</li>
+    <li>A missed dose, a wrong draw time or an unlogged medication all show up as error.</li>
+    <li>The colored zones are general reference bands, not targets set for you.</li>
+  </ul>
+</section>
+
+<section id="labs">
+  <h2>Labs that tune the model</h2>
+  <p>Enter total and free testosterone, estradiol, SHBG, hematocrit, PSA, lipids and more, or add your own markers. Each lab keeps its draw time, whether it was a trough or a peak, and the type of estradiol test, because all of those change what a number means.</p>
+  <figure><a href="images/mac-labs.png"><img loading="lazy" src="images/mac-labs.png" width="1800" height="687" alt="List of five lab results with hormone, blood count, lipid and vitamin D values"></a>
+  <figcaption>Five made-up labs. The first is from before treatment, so it's kept in the history but left out of calibration.</figcaption></figure>
+  <figure><a href="images/mac-trends.png"><img loading="lazy" src="images/mac-trends.png" width="1800" height="806" alt="Weekly bars from lowest to highest modeled testosterone over six months, with three lab results as points"></a>
+  <figcaption>Six months of weekly ranges. Each bar runs from the week's modeled low to its high, and the points are lab results.</figcaption></figure>
+</section>
+
+<section id="doses">
+  <h2>Doses and vials</h2>
+  <p>Log a dose with its amount, route and injection site, or log everything that's due at once. Each vial shows what's left, roughly how many doses remain and when it will run out. That includes the liquid lost in the needle and syringe, worked out from vials you've emptied.</p>
+  <figure><a href="images/mac-dose-log.png"><img loading="lazy" src="images/mac-dose-log.png" width="1800" height="1402" alt="Dose log with testosterone and HCG side by side, each with a drawing of its vial and doses left"></a>
+  <figcaption>The Dose Log on the Mac, with one list per medication.</figcaption></figure>
+</section>
+
+<section id="planner">
+  <h2>Compare schedules before you ask about them</h2>
+  <p>The Planner shows how the same weekly amount would behave on different schedules, using your calibration. It's meant for a better conversation with your prescriber.</p>
+  <figure><a href="images/mac-planner.png"><img loading="lazy" src="images/mac-planner.png" width="1800" height="1264" alt="Planner comparing twice a week, once a week and every other day at 140 mg a week, with peak, trough and average for each"></a>
+  <figcaption>140 mg a week, three ways. The averages are nearly the same, but the once-a-week swing is much larger.</figcaption></figure>
+</section>
+
+<section id="symptoms" class="split">
+  <div>
+    <h2>How you feel, day by day</h2>
+    <p>A quick daily check-in covers energy, mood, sleep, focus, libido and more. Most are marked as worse, usual or better, so it only takes a few taps.</p>
+    <p>It gives you something better than memory when your prescriber asks how things have been.</p>
+  </div>
+  <figure><a href="images/mac-symptoms.png"><img loading="lazy" src="images/mac-symptoms.png" width="1160" height="1300" alt="List of daily check-ins with notes on libido, energy, mood, sleep and focus"></a></figure>
+</section>
+
+<section id="costs">
+  <h2>What it all costs</h2>
+  <p>Vials, labs, clinic fees and supplies in one place, with the cost per dose, a monthly estimate and when you'll need to buy the next vial.</p>
+  <figure><a href="images/mac-costs.png"><img loading="lazy" src="images/mac-costs.png" width="1800" height="1264" alt="Costs page with yearly total, monthly estimate, next vial date, cost per dose and spending by month"></a></figure>
+</section>
+
+<section id="devices">
+  <h2>On your iPhone and your wrist</h2>
+  <p>The iPhone app does the same jobs, with reminders for upcoming and overdue doses. The watch shows your estimated levels, where you are in the dose cycle and what's next, with complications for the watch face.</p>
+  <div class="phones">
+    <figure><a href="images/ios-dashboard.png"><img loading="lazy" src="images/ios-dashboard.png" width="720" height="1565" alt="iPhone dashboard with the testosterone curve for the current dose cycle"></a><figcaption>Dashboard</figcaption></figure>
+    <figure><a href="images/ios-dose-log.png"><img loading="lazy" src="images/ios-dose-log.png" width="720" height="1565" alt="iPhone dose log with a vial and recent doses"></a><figcaption>Dose Log</figcaption></figure>
+    <figure><a href="images/ios-planner.png"><img loading="lazy" src="images/ios-planner.png" width="720" height="1565" alt="iPhone planner comparing three schedules"></a><figcaption>Planner</figcaption></figure>
+    <figure><a href="images/ios-costs.png"><img loading="lazy" src="images/ios-costs.png" width="720" height="1565" alt="iPhone costs page"></a><figcaption>Costs</figcaption></figure>
+  </div>
+  <div class="watches">
+    <figure><img loading="lazy" src="images/watch-levels.png" width="422" height="514" alt="Watch showing estimated testosterone and estradiol inside two rings"><figcaption>Both levels</figcaption></figure>
+    <figure><img loading="lazy" src="images/watch-t.png" width="422" height="514" alt="Watch showing estimated testosterone in a ring for the dose cycle"><figcaption>Dose cycle</figcaption></figure>
+    <figure><img loading="lazy" src="images/watch-next.png" width="422" height="514" alt="Watch listing the next trough, lab window and doses"><figcaption>What's next</figcaption></figure>
+  </div>
+</section>
+
+<section id="privacy">
+  <h2>Your data stays yours</h2>
+  <div class="facts">
+    <div><h3>On your devices</h3><p>There's no account to create, and no ads or tracking.</p></div>
+    <div><h3>Optional sync</h3><p>Mac and iPhone can sync through your own private iCloud. Health data is encrypted, and sync is off until you turn it on.</p></div>
+    <div><h3>Export</h3><p>Take your doses, labs, vials and costs out as spreadsheet files whenever you like.</p></div>
+    <div><h3>Backups</h3><p>Each device saves a daily copy, and you can restore one from inside the app.</p></div>
+  </div>
+</section>
+
+<section id="interest">
+  <div class="ask">
+    <h2>Would you use this?</h2>
+    <p>If you came here from a forum, please reply in that thread. These answers would help most:</p>
+    <ol>
+      <li>What would you use this on: iPhone, Mac, both, or something else, such as Windows or Android?</li>
+      <li>If it were Mac only, would you still use it?</li>
+      <li>Which would you use most: logging and reminders, estimates fitted to your labs, comparing schedules, or tracking vials and costs?</li>
+      <li>What do you use now, and what's missing from it?</li>
+      <li>Would you pay once for it? If so, roughly how much?</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="wrap">Seracurve is a personal project. It isn't a medical device, and nothing here is medical advice. If you feel unwell or a lab result looks dangerous, contact a medical professional. All data shown is made up.</footer>
+</body>
+</html>
